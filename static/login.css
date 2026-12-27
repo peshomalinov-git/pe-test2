@@ -1,0 +1,46 @@
+/* Original sign-in treatment shared by the TV PIN screen and local account wizard. */
+:root{--login-ink:#f3f5f8;--login-muted:#aebdc9;--login-panel:#172836;--login-line:#405363;--login-gold:#ffbe27;--login-blue:#157bb4}
+.account-background,.pairing.auth-screen{background:radial-gradient(ellipse at 18% 0%,#284b61 0,transparent 58%),linear-gradient(125deg,#142c3c,#101923 70%,#101722);color:var(--login-ink);font-family:Arial,Helvetica,sans-serif}
+.auth-brand{display:flex;align-items:center;gap:14px;color:var(--login-ink);min-width:0}
+.auth-brand img{display:block;width:clamp(64px,7vw,100px);height:clamp(64px,7vw,100px);object-fit:contain;flex:none}
+.auth-brand strong{display:block;font-size:1.04rem;line-height:1.12;letter-spacing:-.025em}
+.auth-brand span{display:block;font-size:.73rem;color:var(--login-muted);margin-top:5px}
+.auth-screen .auth-frame{width:min(100%,1060px);display:flex;flex-direction:column;gap:clamp(16px,3vh,36px);padding:clamp(12px,2.1vw,30px);margin:auto}
+.auth-screen .auth-brand{padding:0 6px 12px;border-bottom:1px solid #718a9f40}
+.auth-screen .auth-brand img{width:clamp(68px,8vw,108px);height:clamp(60px,6.8vw,90px)}
+.auth-screen .auth-brand strong{font-size:clamp(17px,1.9vw,29px)}
+.auth-screen .auth-brand span{font-size:clamp(12px,1vw,17px)}
+.auth-screen .pin-panel{position:relative;text-align:center;padding:clamp(23px,4.2vh,52px) clamp(14px,3vw,42px);border:1px solid var(--login-line);border-top:3px solid var(--login-gold);border-radius:16px;background:linear-gradient(150deg,#203545e8,#14232fee);box-shadow:0 24px 70px #0004}
+.auth-screen .pin-panel h1{font-size:clamp(26px,3.8vw,52px);font-weight:700;letter-spacing:-.035em;margin:0 0 9px}
+.auth-screen .pin-panel p{font-size:clamp(14px,1.52vw,22px);color:var(--login-muted);line-height:1.4}
+.auth-screen #pair-form{display:grid;justify-items:center;gap:clamp(15px,3.7vh,36px);margin-top:clamp(18px,4.6vh,45px)}
+.auth-screen #pin{width:min(100%,400px);height:clamp(61px,9vh,98px);text-align:center;letter-spacing:.19em;font:700 clamp(28px,4.1vw,58px)/1 Arial,Helvetica,sans-serif;background:#0b1c28;border:1px solid #647c8d;border-radius:10px;color:#fff;outline-offset:3px;letter-spacing:.17em;padding-left:.17em;font-variant-numeric:tabular-nums}
+.auth-screen #pin::placeholder{color:#71889b;opacity:1}
+.auth-screen .numberpad{width:100%;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(6px,.8vw,12px)}
+.auth-screen .numberpad button{padding:5px;min-width:0;min-height:clamp(43px,8.5vh,76px);border:1px solid #526b7e;border-radius:9px;background:#233b4b;color:#f5f7fa;font-size:clamp(19px,2.5vw,36px);font-weight:700;text-align:center;white-space:nowrap}
+.auth-screen .numberpad button:focus,.auth-screen button:focus-visible{outline:3px solid var(--login-gold);outline-offset:3px;background:#31546a;color:white;box-shadow:none}
+.auth-screen .pair-actions{display:flex;justify-content:center;gap:clamp(12px,2vw,24px);width:100%}
+.auth-screen .pair-actions button{width:min(210px,45%);min-height:clamp(46px,7.3vh,62px);border-radius:9px;font-size:clamp(16px,1.6vw,23px);font-weight:700}
+.auth-screen .pair-actions .ghost{background:#203b4b;color:var(--login-ink);border:1px solid #607c8e}
+.auth-screen .pair-actions .primary{background:var(--login-gold);color:#152330;border:1px solid #ffcd5c}
+.auth-screen #pair-error{color:#ffb4a9;min-height:1.2em;margin:13px 0 0;font-size:clamp(14px,1.3vw,18px)}
+.auth-screen #pair-error:empty{display:none}
+@media(max-width:680px){.auth-screen .numberpad{grid-template-columns:repeat(6,minmax(0,1fr))}.auth-screen .pin-panel{padding:20px 14px}.auth-screen .auth-frame{gap:12px}.auth-screen #pair-form{gap:14px;margin-top:18px}}
+@media(max-height:500px){.auth-screen .auth-brand{padding-bottom:4px}.auth-screen .auth-brand img{height:44px;width:62px}.auth-screen .auth-frame{gap:8px;padding:8px}.auth-screen .pin-panel{padding:12px 18px}.auth-screen #pair-form{gap:10px;margin-top:9px}.auth-screen #pin{height:45px;font-size:30px}.auth-screen .numberpad button{min-height:36px;font-size:20px}.auth-screen .pair-actions button{min-height:38px}.auth-screen .pin-panel h1{font-size:24px}}
+
+.pairing.auth-screen{padding:clamp(8px,2vw,24px)}
+/* PIN remote navigation uses focus, independent of OS cursor position. */
+html.pair-remote-mode,html.pair-remote-mode *{cursor:url("./transparent-cursor.png") 0 0,none!important}
+html.pair-remote-mode .auth-screen .numberpad button:hover:not(:focus){background:#233b4b;outline:none;box-shadow:none}
+html.pair-remote-mode .auth-screen .numberpad button:focus{background:#ffcb54;color:#101c26;border-color:#ffe19c;outline:3px solid #fff0c3;outline-offset:2px;box-shadow:none}
+.auth-screen .pair-actions #pair-submit.ready{background:#ffc94f;border-color:#ffdf92}
+.auth-screen .pair-actions #pair-submit:focus{outline:3px solid #f7fbff;outline-offset:4px;background:#ffe090;color:#172330;border-color:#ffe9bb;box-shadow:0 0 0 6px #ffbf2733}
+.auth-screen .pair-actions #pair-submit:active,.auth-screen .pair-actions #pair-submit.pressed,.auth-screen .pair-actions #pair-submit.checking{background:#0b83c6;color:#fff;border-color:#62c5fa;outline:3px solid #a9e3ff;outline-offset:2px;box-shadow:none;opacity:1}
+.auth-screen #pair-cursor-edge-hint{position:fixed;bottom:10px}
+/* Distinct private-player mark: no provider artwork in the public hosting bundle. */
+.standalone-mark{display:grid;place-items:center;flex:none;width:clamp(62px,7vw,100px);height:clamp(52px,6vw,84px);border:2px solid #ffc44b;border-radius:12px;background:#102633;color:#ffc44b;font:bold clamp(23px,3vw,40px)/1 Arial;letter-spacing:-.08em}
+.standalone-mark.top-mark{width:50px;height:40px;border-radius:8px;font-size:23px}
+.auth-screen #pin{letter-spacing:.08em;padding-left:.08em;width:min(100%,520px);font-size:clamp(24px,3.8vw,52px)}
+.auth-screen #pair-subtitle{margin:0}
+.auth-screen #pair-submit{width:min(270px,58%);white-space:normal}
+@media(max-height:500px){.auth-screen .standalone-mark{width:56px;height:42px;font-size:22px}}

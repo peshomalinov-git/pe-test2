@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>pe-test2</title>
+  <link rel="stylesheet" href="./static/style.css"><link rel="stylesheet" href="./static/tv.css"><link rel="stylesheet" href="./static/login.css"><link rel="stylesheet" href="./static/fusion.css">
+  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https:; media-src 'self' https: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="robots" content="noindex,nofollow"><script defer src="./static/provider.js?v=10"></script><script defer src="./static/remote-policy.js"></script><script defer src="./static/app.js?v=10"></script>
+</head>
+<body>
+  <main id="pairing" class="pairing auth-screen" hidden>
+    <div class="auth-frame">
+      <header class="auth-brand"><span class="fusion-mark" aria-hidden="true">F</span><div><strong>Fusion · Булсатком</strong><span>Личен неофициален плеър</span></div></header>
+      <section class="pin-panel" aria-labelledby="pair-title"><h1 id="pair-title">Въведи имейл</h1><p id="pair-subtitle">Имейл на абоната</p>
+        <form id="pair-form" autocomplete="off"><input id="pin" aria-label="Имейл" inputmode="email" maxlength="200" autocomplete="off" placeholder="name@example.com" required>
+          <div id="numberpad" class="numberpad" aria-label="Екранна клавиатура"></div>
+          <div class="pair-actions"><button class="ghost" id="pair-clear" type="button">Изчисти</button><button class="primary" id="pair-submit" type="submit">Напред</button></div>
+        </form><p id="pair-error" role="alert"></p>
+      </section>
+    </div>
+    <div id="pair-cursor-edge-hint" class="cursor-edge-hint" role="status" hidden></div>
+  </main>
+  <main id="app" class="tv-shell" tabindex="-1" hidden>
+    <div id="video-wrap" class="video-backdrop" tabindex="-1">
+      <video id="video" playsinline preload="metadata"></video>
+      <div id="video-placeholder" class="video-placeholder" aria-hidden="true"></div>
+      <div id="video-status" class="video-status" role="status" hidden></div>
+      <div id="watch-overlay" class="watch-overlay" hidden>
+        <div class="watch-badge" id="watch-mode">НА ЖИВО</div>
+        <div><h2 id="watch-channel"></h2><p id="watch-program"></p></div>
+        <span class="watch-hint">OK / Back · Програма</span>
+      </div>
+    </div>
+    <div id="tv-menu" class="menu-layer">
+      <header class="topbar">
+        <div class="brand"><span class="fusion-mark top-mark" aria-hidden="true">F</span><div><h1>Fusion</h1><span>Личен неофициален плеър</span></div></div>
+        <div id="playing-summary" class="playing-summary" hidden><span id="live-label" class="playing-mode">На живо</span><strong id="playing-name"></strong></div>
+        <div class="right-head"><span class="connection"><i id="status-dot"></i><span id="status-text">Свързване</span></span><time id="clock"></time><button id="remote-mode" class="ghost" aria-pressed="false" title="Режим със стрелки и OK">Дистанционно: изкл.</button><button id="refresh" class="ghost" title="Обнови каналите">Обнови</button><button id="logout" class="ghost" title="Прекрати сесията">Изход</button></div>
+      </header>
+      <div class="layout">
+        <nav class="column category-panel" aria-label="Категории">
+          <div class="column-heading"><h2>Категории</h2></div>
+          <div id="categories" class="category-list"></div>
+        </nav>
+        <section class="column channel-panel" aria-label="Канали">
+          <div class="column-heading"><div><h2 id="category-title">Канали</h2><span id="count" class="small-text"></span></div></div>
+          <div class="search-wrap"><input id="search" type="search" placeholder="Търси канал" aria-label="Търси канал" autocomplete="off"></div>
+          <div id="channels" class="channel-list" aria-label="Канали"></div>
+          <div id="list-empty" class="empty" hidden>Няма съвпадащи канали.</div>
+        </section>
+        <section class="column guide-panel" aria-label="Телевизионна програма">
+          <div class="guide-heading">
+            <div class="guide-title"><span class="small-text">Програма на канала</span><h2 id="now-title">Избери канал</h2><p id="now-subtitle"></p></div>
+
+          </div>
+          <div class="guide-meta"><span id="guide-date"></span><span id="guide-status" class="small-text"></span></div>
+          <div id="guide-items" class="guide-list"><div class="guide-empty">Маркирай канал, за да видиш програмата.</div></div>
+          <div class="guide-controls">
+            <button id="guide-now" class="ghost" disabled>Сега</button>
+            <div id="archive-controls" class="actions" hidden><button id="seek-back" class="ghost" title="30 секунди назад">−30 s</button><button id="play-pause" class="ghost">Пауза</button><button id="seek-forward" class="ghost" title="30 секунди напред">+30 s</button><button id="return-live" class="primary">На живо</button></div>
+          </div>
+        </section>
+      </div>
+      <footer class="hint"><span id="navigation-hint">OK: гледай · Любими: информация · Back: гледане</span><span id="favorite-toast" role="status" hidden></span><button id="diagnostics" class="text-button" hidden aria-hidden="true" tabindex="-1">Диагностика</button></footer>
+    </div>
+    <div id="dialog" class="dialog-backdrop" hidden><section class="diagnostic-card"><h2>Диагностика на проектора</h2><dl id="diagnostic-details"></dl><p id="browser-test-status" class="admin-note" role="status" hidden></p><div class="actions"><button id="test-fullscreen" class="ghost">Тест цял екран</button><button id="test-pointerlock" class="ghost" hidden>Заключи курсора</button><button id="close-diagnostics" class="primary">Затвори</button></div></section></div>
+    <div id="program-dialog" class="dialog-backdrop" hidden><section class="diagnostic-card program-card" aria-label="Информация за предаване"><p class="program-detail-time" id="program-detail-time"></p><h2 id="program-detail-title"></h2><p id="program-detail-description"></p><p id="program-availability" class="admin-note"></p><div class="actions"><button id="play-archive" class="primary blue" hidden>Отначало</button><button id="program-live" class="ghost" hidden>На живо</button><button id="program-favorite" class="ghost" aria-pressed="false">☆ Добави в Любими</button><button id="close-program" class="ghost">Затвори</button></div></section></div>
+    <div id="cursor-edge-hint" class="cursor-edge-hint" role="status" hidden></div>
+  </main>
+</body>
+</html>
